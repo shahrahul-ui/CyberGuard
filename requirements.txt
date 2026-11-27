@@ -1,0 +1,40 @@
+
+# CyberGuard - Python 3.12
+
+# Backend
+fastapi
+uvicorn[standard]
+pydantic
+python-multipart
+
+# Database
+sqlalchemy
+psycopg[binary]
+
+# Environment
+python-dotenv
+
+# Data processing
+numpy
+pandas
+
+# Machine Learning
+scikit-learn
+xgboost
+joblib
+
+# Explainable AI
+shap
+
+# Visualization
+matplotlib
+seaborn
+
+# Testing
+pytest
+pytest-cov
+httpx
+httpx2
+
+# Optional browser automation
+# playwright
