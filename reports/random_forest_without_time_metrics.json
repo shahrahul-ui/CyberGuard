@@ -1,0 +1,9 @@
+{
+    "model": "Random Forest Without Time Features",
+    "threshold": 0.45000000000000007,
+    "accuracy": 0.6829139352928738,
+    "precision": 0.4517577571908249,
+    "recall": 0.6001182287188306,
+    "f1_score": 0.5154753387033489,
+    "roc_auc": 0.7360795742246878
+}

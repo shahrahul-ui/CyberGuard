@@ -1,0 +1,9 @@
+{
+    "model": "XGBoost Without Time Features",
+    "threshold": 0.45000000000000007,
+    "accuracy": 0.6671449717548259,
+    "precision": 0.43536286522148915,
+    "recall": 0.6205932932072227,
+    "f1_score": 0.5117319921122017,
+    "roc_auc": 0.736080068746792
+}

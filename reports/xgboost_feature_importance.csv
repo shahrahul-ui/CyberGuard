@@ -1,0 +1,79 @@
+Feature,Importance
+Fwd Seg Size Min,0.34280935
+Flow IAT Min,0.037129886
+Dst Port,0.030666906
+Subflow Fwd Byts,0.026081996
+Flow IAT Mean,0.024568701
+Flow Pkts/s,0.021540077
+RST Flag Cnt,0.02124278
+Fwd URG Flags,0.020602273
+Init Fwd Win Byts,0.019868325
+Fwd Pkt Len Mean,0.019685674
+ACK Flag Cnt,0.017495975
+Bwd Seg Size Avg,0.017220598
+Fwd Header Len,0.015376695
+Pkt Len Max,0.015015012
+PSH Flag Cnt,0.01436974
+Bwd Pkt Len Mean,0.014022586
+Bwd Pkts/s,0.013552254
+Bwd Pkt Len Max,0.013373169
+Idle Min,0.012229978
+ECE Flag Cnt,0.011105548
+Bwd Header Len,0.010997768
+Pkt Len Mean,0.010504551
+Fwd Pkt Len Max,0.0096461745
+Bwd IAT Max,0.009541534
+Pkt Size Avg,0.009481954
+TotLen Bwd Pkts,0.009439615
+Bwd Pkt Len Std,0.009275593
+Down/Up Ratio,0.008987851
+Fwd IAT Mean,0.008981496
+Fwd Pkts/s,0.008377648
+Pkt Len Min,0.008360134
+TotLen Fwd Pkts,0.008343952
+Init Bwd Win Byts,0.008316166
+Fwd Act Data Pkts,0.007873587
+Tot Bwd Pkts,0.0073742587
+Bwd IAT Min,0.007328684
+Flow Duration,0.00730576
+Flow Byts/s,0.0072944723
+Fwd IAT Min,0.00692597
+Tot Fwd Pkts,0.0068682022
+Bwd IAT Tot,0.006735257
+Subflow Fwd Pkts,0.00622883
+Flow IAT Std,0.0060130632
+Subflow Bwd Byts,0.005123178
+Bwd IAT Mean,0.005116734
+Bwd IAT Std,0.0049892357
+Active Max,0.004877949
+Bwd Pkt Len Min,0.004859712
+URG Flag Cnt,0.0046747895
+Fwd PSH Flags,0.0046526613
+Fwd IAT Max,0.0045691007
+Fwd IAT Tot,0.0045526978
+CWE Flag Count,0.004477724
+Fwd Pkt Len Std,0.0044529866
+Flow IAT Max,0.0044283625
+Idle Mean,0.0043692016
+Idle Max,0.0040774634
+Pkt Len Var,0.003788955
+Fwd Pkt Len Min,0.0036630945
+Fwd Seg Size Avg,0.0036214485
+Fwd IAT Std,0.0035581414
+Active Min,0.0032485356
+Idle Std,0.0032440536
+Pkt Len Std,0.0032387443
+Active Mean,0.0030802453
+FIN Flag Cnt,0.0024156466
+Subflow Bwd Pkts,0.0023586785
+Active Std,0.0022275103
+Protocol,0.0021729989
+Bwd PSH Flags,0.0
+SYN Flag Cnt,0.0
+Bwd URG Flags,0.0
+Bwd Blk Rate Avg,0.0
+Bwd Pkts/b Avg,0.0
+Fwd Pkts/b Avg,0.0
+Fwd Byts/b Avg,0.0
+Bwd Byts/b Avg,0.0
+Fwd Blk Rate Avg,0.0

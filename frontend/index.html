@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111f">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' http://127.0.0.1:8000 http://localhost:8000;">
+  <title>CyberGuard | Security Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#"><span class="brand-icon">⬡</span><span>CYBER<span>GUARD</span><small>THREAT INTELLIGENCE</small></span></a>
+    <div class="nav-caption">WORKSPACE <i></i></div>
+    <nav>
+      <button class="nav active" data-page="overview"><b>◫</b> Overview</button>
+      <button class="nav" data-page="monitoring"><b>⌁</b> Threat monitoring</button>
+      <button class="nav" data-page="history"><b>▤</b> Prediction history</button>
+      <button class="nav" data-page="alerts"><b>⚑</b> Security alerts <em id="navAlerts">—</em></button>
+      <button class="nav" data-page="analytics"><b>▥</b> Traffic analytics</button>
+      <button class="nav" data-page="predict"><b>⌘</b> Run prediction</button>
+      <button class="nav" data-page="model"><b>◈</b> Model information</button>
+      <button class="nav" data-page="system"><b>⚙</b> System health</button>
+      <button class="nav" data-page="settings"><b>☷</b> Settings</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="connection"><i id="sideDot"></i><div><strong id="sideStatus">Checking backend</strong><small>Local development environment</small></div></div><small class="build">CYBERGUARD <span>BUILD 1.1.0</span></small></div>
+  </aside>
+  <main>
+    <header class="topbar"><button class="menu" id="menuBtn">☰</button><div class="crumb">SECURITY OPERATIONS <span>/</span> <strong id="crumb">Overview</strong></div><div class="top-actions"><span class="api-pill"><i id="apiDot"></i><span id="apiStatus">CONNECTING</span></span><time id="clock">--:--:--</time><button class="refresh" id="refreshBtn" title="Refresh">↻</button><span class="avatar">RS</span></div></header>
+    <div class="content">
+      <section class="page active" id="page-overview">
+        <div class="heading"><div><label>SECURITY POSTURE / LOCAL ENVIRONMENT</label><h1>Security overview</h1><p>Monitor classified network flows, model decisions and recorded security alerts.</p></div><div class="sync">LAST SUCCESSFUL SYNC<strong id="lastSync">Not synced</strong></div></div>
+        <div class="hero"><div class="hero-mark">⬡</div><div><label>AI-POWERED NETWORK DEFENSE</label><h2>Threat detection center</h2><p>Random Forest classification · Benign and Infiltration labels · Threshold 0.65</p></div><div class="hero-status" id="heroStatus">INITIALIZING</div></div>
+        <div class="section-head"><div><label>OPERATIONAL SNAPSHOT</label><h2>Detection metrics</h2></div><small>Calculated from stored prediction records</small></div>
+        <div class="kpis">
+          <article class="kpi"><div>Total predictions <b class="blue">▤</b></div><strong id="total">—</strong><small>Stored flow classifications</small></article>
+          <article class="kpi"><div>Benign traffic <b class="green">✓</b></div><strong id="benign">—</strong><small>Classified as benign</small></article>
+          <article class="kpi"><div>Infiltration <b class="red">⌁</b></div><strong id="infiltration">—</strong><small>Classified as infiltration</small></article>
+          <article class="kpi"><div>Security alerts <b class="amber">!</b></div><strong id="alerts">—</strong><small>Records marked ALERT</small></article>
+          <article class="kpi"><div>High severity <b class="violet">⬡</b></div><strong id="high">—</strong><small>Records marked HIGH</small></article>
+          <article class="kpi"><div>Infiltration share <b class="cyan">％</b></div><strong id="rate">—</strong><small>Infiltration / total</small></article>
+        </div>
+        <div class="two-col">
+          <article class="panel"><div class="panel-head"><div><label>CLASS DISTRIBUTION</label><h3>Traffic classification</h3></div><span>STORED RECORDS</span></div><div class="chart-box"><canvas id="distributionChart"></canvas><div class="empty-chart" id="distributionEmpty">No prediction records yet</div></div><div class="legend"><span><i class="green-bg"></i>Benign</span><span><i class="red-bg"></i>Infiltration</span></div></article>
+          <article class="panel"><div class="panel-head"><div><label>INFRASTRUCTURE</label><h3>Service health</h3></div><button class="link" data-goto="system">Details ↗</button></div>
+            <div class="service"><b>API</b><div>FastAPI backend<small>Application endpoint</small></div><strong id="apiHealth">Checking</strong></div>
+            <div class="service"><b>DB</b><div>PostgreSQL<small>Inferred from database query</small></div><strong id="dbHealth">Unknown</strong></div>
+            <div class="service"><b>ML</b><div>Random Forest model<small>Loaded model status</small></div><strong id="modelHealth">Checking</strong></div>
+            <small class="muted" id="healthNote">Service checks have not completed.</small>
+          </article>
+        </div>
+        <article class="panel table-panel"><div class="panel-head"><div><label>LATEST ACTIVITY</label><h3>Recent predictions</h3></div><button class="link" data-goto="history">View history ↗</button></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>CLASSIFICATION</th><th>INFILTRATION SCORE</th><th>ALERT</th><th>SEVERITY</th><th>TIMESTAMP</th></tr></thead><tbody id="recentRows"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody></table></div></article>
+        <article class="panel live-panel"><div class="panel-head"><div><label>CONTINUOUS DATABASE CHECK</label><h3>Live security alert feed</h3><p class="description">Checks for newly saved ALERT predictions every 10 seconds while monitoring is active.</p></div><div class="live-controls"><span class="live-indicator" id="liveIndicator"><i></i><span id="liveState">STARTING</span></span><button class="secondary" id="toggleLive">Pause monitoring</button></div></div><div class="live-meta"><span>LAST CHECK <strong id="alertLastCheck">Not checked yet</strong></span><span>NEW ALERTS THIS SESSION <strong id="newAlertCount">0</strong></span></div><div id="liveAlertFeed" class="live-feed"><div class="empty">Waiting for the first alert check…</div></div></article>
+      </section>
+
+      <section class="page" id="page-monitoring"><div class="heading"><div><label>NETWORK DEFENSE</label><h1>Threat monitoring</h1><p>Review recorded classifications and high-priority detections.</p></div><span class="tag">DATABASE-BACKED VIEW</span></div>
+        <div class="two-col"><article class="panel"><label>CURRENT DETECTION POLICY</label><h2>Random Forest</h2><p class="description">Predictions are marked as infiltration when the model's infiltration score meets or exceeds the configured threshold.</p><div class="threshold"><span>Alert threshold</span><strong>0.65</strong></div><div class="track"><i></i></div><small class="muted">Threshold is a model decision boundary, not attack certainty.</small></article><article class="panel"><label>RECORDED ALERTS</label><div class="big-number" id="monitorAlerts">—</div><p class="muted">Stored records with ALERT status</p><div class="big-number amber-text" id="monitorHigh">—</div><p class="muted">Stored records with HIGH severity</p></article></div>
+        <article class="panel table-panel"><div class="panel-head"><div><label>RECENT DETECTIONS</label><h3>Infiltration classifications</h3></div><button class="link" data-goto="alerts">Open alerts ↗</button></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>CLASS</th><th>INFILTRATION SCORE</th><th>STATUS</th><th>SEVERITY</th><th>TIME</th></tr></thead><tbody id="monitorRows"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody></table></div></article>
+      </section>
+
+      <section class="page" id="page-history"><div class="heading"><div><label>DATABASE / CLASSIFICATION LOG</label><h1>Prediction history</h1><p>Search, filter and page through saved model predictions.</p></div><button class="primary" id="historyRefresh">↻ Refresh records</button></div>
+        <article class="panel table-panel"><div class="filters"><input id="historySearch" placeholder="Search this page by ID or model…"><select id="historyPrediction"><option value="">All classifications</option><option>Benign</option><option>Infiltration</option></select><select id="historyAlert"><option value="">All alert statuses</option><option>ALERT</option><option>NORMAL</option></select><select id="historySeverity"><option value="">All severities</option><option>HIGH</option><option>NONE</option></select></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>CLASS</th><th>BENIGN %</th><th>INFILTRATION %</th><th>ALERT</th><th>SEVERITY</th><th>MODEL</th><th>TIMESTAMP</th></tr></thead><tbody id="historyRows"><tr><td colspan="8" class="empty">Loading…</td></tr></tbody></table></div><div class="pagination"><span id="historySummary">—</span><div><button class="secondary" id="prev" disabled>Previous</button><button class="secondary" id="next" disabled>Next</button></div></div></article>
+      </section>
+
+      <section class="page" id="page-alerts"><div class="heading"><div><label>INCIDENT REVIEW</label><h1>Security alerts</h1><p>Alert records are derived from predictions saved with status ALERT.</p></div><span class="tag red-tag">MODEL-GENERATED CLASSIFICATIONS</span></div>
+        <article class="panel table-panel"><div class="filters"><select id="alertFilter"><option value="ALERT">Alerts only</option><option value="">All records</option><option value="NORMAL">Normal only</option></select><select id="alertSeverity"><option value="">All severities</option><option>HIGH</option><option>NONE</option></select><input type="date" id="alertFrom"><input type="date" id="alertTo"></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>CLASS</th><th>SEVERITY</th><th>INFILTRATION %</th><th>MODEL</th><th>DETECTED AT</th><th>CASE</th></tr></thead><tbody id="alertRows"><tr><td colspan="7" class="empty">Loading…</td></tr></tbody></table></div><div class="pagination"><span id="alertSummary">—</span><small class="muted">Latest 100 API records</small></div></article>
+      </section>
+
+      <section class="page" id="page-analytics">
+        <div class="heading"><div><label>DATA EXPLORATION / STORED PREDICTIONS</label><h1>Traffic analytics</h1><p>Explore classification, model scores and recorded alert activity from PostgreSQL prediction records.</p></div><button class="primary" id="analyticsRefresh">Refresh analytics ↻</button></div>
+        <article class="panel analytics-controls">
+          <div class="analytics-filter-grid">
+            <div><label class="field-label" for="analyticsClass">CLASSIFICATION</label><select id="analyticsClass"><option value="">All classifications</option><option value="Benign">Benign</option><option value="Infiltration">Infiltration</option></select></div>
+            <div><label class="field-label" for="analyticsFrom">FROM DATE</label><input type="date" id="analyticsFrom"></div>
+            <div><label class="field-label" for="analyticsTo">TO DATE</label><input type="date" id="analyticsTo"></div>
+            <div class="analytics-actions"><button class="secondary" id="analyticsReset">Reset filters</button><button class="secondary" id="analyticsExport">Export CSV ↓</button></div>
+          </div>
+          <div class="analytics-meta"><span id="analyticsScope">Waiting for API data…</span><span id="analyticsUpdated">Not refreshed</span></div>
+        </article>
+        <div class="kpis analytics-kpis">
+          <article class="kpi"><div>Filtered records <b class="blue">▤</b></div><strong id="anTotal">—</strong><small>Records in current selection</small></article>
+          <article class="kpi"><div>Benign <b class="green">✓</b></div><strong id="anBenign">—</strong><small>Stored benign classifications</small></article>
+          <article class="kpi"><div>Infiltration <b class="red">⌁</b></div><strong id="anInfiltration">—</strong><small>Stored infiltration classifications</small></article>
+          <article class="kpi"><div>Alerts <b class="amber">!</b></div><strong id="anAlerts">—</strong><small>Records marked ALERT</small></article>
+        </div>
+        <div class="analytics-grid">
+          <article class="panel"><div class="panel-head"><div><label>CLASS DISTRIBUTION</label><h3>Benign vs infiltration</h3></div><span>FILTERED RECORDS</span></div><div class="chart-large"><canvas id="anClassChart"></canvas><div class="empty-chart" id="anClassEmpty">No records match the selected filters</div></div></article>
+          <article class="panel"><div class="panel-head"><div><label>ALERT SEVERITY</label><h3>Recorded severity breakdown</h3></div></div><div class="chart-large"><canvas id="anSeverityChart"></canvas><div class="empty-chart" id="anSeverityEmpty">No records match the selected filters</div></div></article>
+          <article class="panel"><div class="panel-head"><div><label>DETECTION TIMELINE</label><h3>Stored predictions over time</h3></div><span>GROUPED BY HOUR</span></div><div class="chart-large wide-chart"><canvas id="anTimelineChart"></canvas><div class="empty-chart" id="anTimelineEmpty">No timestamped records available</div></div></article>
+          <article class="panel"><div class="panel-head"><div><label>MODEL OUTPUT</label><h3>Infiltration score distribution</h3></div><span>PROBABILITY BUCKETS</span></div><div class="chart-large"><canvas id="anConfidenceChart"></canvas><div class="empty-chart" id="anConfidenceEmpty">No probability data available</div></div></article>
+        </div>
+        <div class="notice"><strong>Analytics scope:</strong> Charts use prediction records returned by GET /predictions. Timeline bars show the timestamps of stored predictions grouped by hour; they are not packet-volume measurements or live network telemetry. Confidence buckets describe model output scores, not calibrated attack certainty. Records missing timestamps or probabilities are excluded from the corresponding chart.</div>
+      </section>
+
+      <section class="page" id="page-predict"><div class="heading"><div><label>INFERENCE WORKBENCH</label><h1>Run a prediction</h1><p>Submit the complete 78-feature network-flow payload to the trained model.</p></div><span class="tag">POST /predict</span></div><div class="two-col predict-grid"><article class="panel"><div class="panel-head"><div><label>INPUT PAYLOAD</label><h3>Network-flow features</h3></div><span>JSON</span></div><p class="description">Paste the complete request body generated from your dataset payload script. The API expects a <code>features</code> object with all 78 model input features.</p><label class="field-label" for="payload">Request body</label><textarea id="payload" spellcheck="false" placeholder='{ "features": { /* paste all 78 real values */ } }'></textarea><div class="form-actions"><button class="secondary" id="validate">Validate JSON</button><button class="primary" id="predict">Run prediction ↗</button></div><small id="payloadHint" class="muted">Do not use fabricated or placeholder feature values.</small></article><article class="panel"><label>INFERENCE RESULT</label><div id="resultPlaceholder" class="result-placeholder"><span>⌘</span><strong>Awaiting network-flow input</strong><p>Submit a valid feature payload to view the model classification and alert decision.</p></div><div id="result" class="result hidden"></div></article></div></section>
+
+      <section class="page" id="page-model">
+        <div class="heading"><div><label>MACHINE LEARNING / MODEL INTELLIGENCE</label><h1>Model performance & explainability</h1><p>Historical chronological evaluation and feature-attribution evidence for the active Random Forest detector.</p></div><span class="tag">RANDOM FOREST · 0.65 THRESHOLD</span></div>
+        <div class="model-context"><div><label>EVALUATION PROTOCOL</label><strong>Chronological 60 / 20 / 20 split</strong><small>Single-day CSE-CIC-IDS2018 capture · Features exclude time-derived fields</small></div><span class="historical-tag">HISTORICAL EXPERIMENT</span></div>
+        <div class="metric-grid model-metrics">
+          <article class="metric-card"><label>Test accuracy</label><strong>88.88%</strong><small>Correct classifications / test records</small></article>
+          <article class="metric-card"><label>Test precision</label><strong>73.26%</strong><small>Positive predictions that were correct</small></article>
+          <article class="metric-card"><label>Test recall</label><strong>49.67%</strong><small>Infiltration records detected</small></article>
+          <article class="metric-card"><label>Test F1-score</label><strong>59.20%</strong><small>Precision–recall harmonic mean</small></article>
+          <article class="metric-card"><label>Test ROC-AUC</label><strong>0.7999</strong><small>Threshold-independent ranking metric</small></article>
+          <article class="metric-card"><label>Test false-positive rate</label><strong>3.52%</strong><small>Benign records flagged as infiltration</small></article>
+        </div>
+        <div class="two-col model-detail-grid">
+          <article class="panel">
+            <div class="panel-head"><div><label>TEST SET / THRESHOLD 0.65</label><h3>Confusion matrix</h3></div><span>66,207 records</span></div>
+            <div class="confusion-wrap"><div class="confusion-label"></div><div class="confusion-axis">Predicted Benign</div><div class="confusion-axis">Predicted Infiltration</div><div class="confusion-side">Actual Benign</div><div class="confusion-cell tn"><strong>53,501</strong><small>True negative</small></div><div class="confusion-cell fp"><strong>1,950</strong><small>False positive</small></div><div class="confusion-side">Actual Infiltration</div><div class="confusion-cell fn"><strong>5,414</strong><small>False negative</small></div><div class="confusion-cell tp"><strong>5,342</strong><small>True positive</small></div></div>
+            <p class="description">The model correctly identified 5,342 infiltration records and missed 5,414. Recall is therefore limited despite the relatively low false-positive rate.</p>
+          </article>
+          <article class="panel">
+            <div class="panel-head"><div><label>VALIDATION / THRESHOLD SELECTION</label><h3>Operating point</h3></div><span>FPR target ≤ 5%</span></div>
+            <div class="facts"><div>Selected threshold<strong>0.65</strong></div><div>Validation precision<strong>85.59%</strong></div><div>Validation recall<strong>35.90%</strong></div><div>Validation F1-score<strong>50.58%</strong></div><div>Validation FPR<strong>4.43%</strong></div><div>Selection rule<strong>Max recall under FPR cap</strong></div></div>
+            <p class="description">Threshold was selected using validation data, then applied to the chronological test partition.</p>
+          </article>
+        </div>
+        <article class="panel">
+          <div class="panel-head"><div><label>MODEL EXPLAINABILITY / SHAP</label><h3>Top features by mean absolute SHAP value</h3></div><span>Sample: 500 records · Background: 100</span></div>
+          <p class="description">Higher mean absolute SHAP values indicate greater average contribution magnitude in the sampled explanations. They do not indicate whether a feature always increases attack probability.</p>
+          <div class="shap-list">
+            <div class="shap-row"><span>Fwd Seg Size Min</span><i><b style="width:100%"></b></i><strong>0.016244</strong></div>
+            <div class="shap-row"><span>Flow IAT Min</span><i><b style="width:90.8%"></b></i><strong>0.014752</strong></div>
+            <div class="shap-row"><span>Dst Port</span><i><b style="width:72.6%"></b></i><strong>0.011786</strong></div>
+            <div class="shap-row"><span>ECE Flag Cnt</span><i><b style="width:47.3%"></b></i><strong>0.007685</strong></div>
+            <div class="shap-row"><span>PSH Flag Cnt</span><i><b style="width:46.3%"></b></i><strong>0.007522</strong></div>
+            <div class="shap-row"><span>Init Fwd Win Byts</span><i><b style="width:44.4%"></b></i><strong>0.007215</strong></div>
+            <div class="shap-row"><span>Pkt Len Max</span><i><b style="width:42.7%"></b></i><strong>0.006925</strong></div>
+            <div class="shap-row"><span>RST Flag Cnt</span><i><b style="width:42.2%"></b></i><strong>0.006857</strong></div>
+            <div class="shap-row"><span>Fwd Header Len</span><i><b style="width:38.9%"></b></i><strong>0.006312</strong></div>
+            <div class="shap-row"><span>Fwd IAT Mean</span><i><b style="width:33.0%"></b></i><strong>0.005353</strong></div>
+          </div>
+        </article>
+        <article class="panel model-caveat"><label>LIMITATIONS & INTERPRETATION</label><p><strong>Not production-validated.</strong> The dataset contains a single capture day. The test set has already been inspected during threshold-sensitivity analysis, so these reported test results are diagnostic rather than a pristine final independent evaluation. The model detected about half of the infiltration records at the selected operating threshold. External validation on separate days, networks and independently collected traffic is needed before any operational deployment claim.</p><small>Source: project chronological Random Forest evaluation, validation threshold selection, test evaluation and Random Forest SHAP analysis outputs.</small></article>
+      </section>
+
+      <section class="page" id="page-system">
+        <div class="heading"><div><label>OPERATIONS / INFRASTRUCTURE OBSERVABILITY</label><h1>System health & monitoring</h1><p>Live checks of the local API, database-backed query path and loaded machine-learning model.</p></div><button class="primary" id="systemRefresh">Run health checks ↻</button></div>
+        <div class="system-summary"><div><span class="summary-pulse"></span><div><label>ENVIRONMENT</label><strong id="systemOverall">Checking services…</strong><small id="systemOverallText">Waiting for health probes to complete.</small></div></div><div class="system-checked"><label>LAST CHECKED</label><strong id="systemLast">Not yet checked</strong></div></div>
+        <div class="three-col system-service-grid">
+          <article class="panel system-card"><div class="service-icon">API</div><h3>FastAPI backend</h3><p id="sysApiText">Checking root endpoint…</p><strong id="sysApi">Checking</strong><small id="sysApiLatency">Response time: —</small></article>
+          <article class="panel system-card"><div class="service-icon">DB</div><h3>PostgreSQL</h3><p id="sysDbText">Waiting for database-backed query…</p><strong id="sysDb">Unverified</strong><small id="sysDbLatency">Query time: —</small></article>
+          <article class="panel system-card"><div class="service-icon">ML</div><h3>Random Forest model</h3><p id="sysModelText">Checking model-loaded flag…</p><strong id="sysModel">Checking</strong><small id="sysModelMeta">Expected features: —</small></article>
+        </div>
+        <div class="two-col system-detail-grid">
+          <article class="panel"><div class="panel-head"><div><label>ENDPOINT PROBES</label><h3>API availability</h3></div><span>Local environment</span></div>
+            <div class="probe-row"><div><strong>GET /</strong><small>Application root</small></div><span id="probeRoot" class="probe-status">Pending</span><b id="probeRootTime">—</b></div>
+            <div class="probe-row"><div><strong>GET /health</strong><small>Model health metadata</small></div><span id="probeHealth" class="probe-status">Pending</span><b id="probeHealthTime">—</b></div>
+            <div class="probe-row"><div><strong>GET /dashboard/stats</strong><small>Database-backed statistics query</small></div><span id="probeDb" class="probe-status">Pending</span><b id="probeDbTime">—</b></div>
+            <p class="description">Response times measure browser-to-local-API request duration, including local network and server processing.</p>
+          </article>
+          <article class="panel"><div class="panel-head"><div><label>MODEL RUNTIME</label><h3>Loaded detector</h3></div><span class="tag">RANDOM FOREST</span></div>
+            <div class="facts"><div>Model loaded<strong id="runtimeModel">Unverified</strong></div><div>Decision threshold<strong id="runtimeThreshold">—</strong></div><div>Expected input features<strong id="runtimeFeatures">—</strong></div><div>Supported labels<strong>Benign / Infiltration</strong></div></div>
+            <p class="description">The model status is read from the FastAPI health endpoint. This check does not run a new prediction.</p>
+          </article>
+        </div>
+        <article class="panel system-notes"><label>MONITORING SCOPE & EVIDENCE</label><p id="settingsStorageNote">PostgreSQL connectivity is only inferred when the dashboard statistics query succeeds. The current health endpoint does not expose a direct database health field.</p><small>These checks describe this local development environment. They are not a 24/7 production monitoring or uptime guarantee.</small></article>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="heading"><div><label>ADMINISTRATION / LOCAL PREFERENCES</label><h1>Settings & configuration</h1><p>Manage this browser's dashboard preferences and monitoring behaviour.</p></div><span class="tag">BROWSER-LOCAL SETTINGS</span></div>
+        <div class="settings-layout">
+          <article class="panel settings-panel">
+            <div class="panel-head"><div><label>MONITORING PREFERENCES</label><h3>Refresh & alert monitoring</h3></div><span class="tag">LOCAL</span></div>
+            <div class="setting-row"><div><strong>Automatic alert polling</strong><small>Check for newly stored alert predictions while monitoring is active.</small></div><label class="switch"><input type="checkbox" id="prefLiveEnabled" checked><span></span></label></div>
+            <div class="setting-row"><div><strong>Alert polling interval</strong><small>How frequently the browser checks the alerts endpoint.</small></div><select id="prefPollInterval"><option value="10">Every 10 seconds</option><option value="30">Every 30 seconds</option><option value="60">Every 60 seconds</option></select></div>
+            <div class="setting-row"><div><strong>Compact dashboard layout</strong><small>Reduce panel spacing to show more information on screen.</small></div><label class="switch"><input type="checkbox" id="prefCompact"><span></span></label></div>
+          </article>
+          <article class="panel settings-panel">
+            <div class="panel-head"><div><label>APPEARANCE</label><h3>Interface accent</h3></div><span class="tag">LOCAL</span></div>
+            <div class="setting-row"><div><strong>Accent colour</strong><small>Changes the dashboard's primary highlight colour.</small></div><select id="prefAccent"><option value="blue">Ocean blue</option><option value="cyan">Signal cyan</option><option value="violet">Violet</option></select></div>
+            <div class="setting-row"><div><strong>Reduce motion</strong><small>Minimize non-essential transitions and animated effects.</small></div><label class="switch"><input type="checkbox" id="prefReduceMotion"><span></span></label></div>
+          </article>
+          <article class="panel settings-panel">
+            <div class="panel-head"><div><label>APPLICATION INFORMATION</label><h3>Environment & endpoints</h3></div><span class="tag">READ ONLY</span></div>
+            <div class="facts settings-facts"><div>Application<strong>CyberGuard</strong></div><div>Build<strong>1.1.0</strong></div><div>Frontend mode<strong>Local development / Live Server</strong></div><div>API base URL<strong>http://127.0.0.1:8000</strong></div><div>Prediction endpoint<strong>POST /predict</strong></div><div>History endpoint<strong>GET /predictions</strong></div></div>
+            <p class="description">API addresses are fixed in the current frontend source. This page does not change backend URLs, credentials, database settings or model parameters.</p>
+          </article>
+          <article class="panel settings-panel">
+            <div class="panel-head"><div><label>DATA & PRIVACY</label><h3>Browser-stored information</h3></div><span class="tag">LOCAL STORAGE</span></div>
+            <p class="description">Dashboard preferences and alert investigation notes are stored in this browser only. They are not synchronized to PostgreSQL or another device.</p>
+            <div class="setting-actions"><button class="secondary" id="exportPrefs">Export preferences JSON ↓</button><button class="secondary" id="resetPrefs">Restore defaults</button><button class="primary" id="savePrefs">Save preferences</button></div>
+            <small class="muted" id="settingsFeedback">Changes are applied when saved.</small>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="investigation-backdrop hidden" id="investigationBackdrop">
+  <section class="investigation-modal" role="dialog" aria-modal="true" aria-labelledby="investigationTitle">
+    <div class="investigation-header">
+      <div><label>SECURITY OPERATIONS / CASE REVIEW</label><h2 id="investigationTitle">Alert investigation</h2><p id="investigationSubtitle">Review the recorded model decision.</p></div>
+      <button class="close-investigation" id="closeInvestigation" aria-label="Close investigation">×</button>
+    </div>
+    <div id="investigationBody"></div>
+  </section>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js" defer></script>
+</body></html>

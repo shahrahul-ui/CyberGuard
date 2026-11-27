@@ -1,0 +1,46 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# Dataset files - all nested folders
+dataset/**/*.csv
+dataset/**/*.zip
+
+# Model files and generated artifacts
+trained_models/*.pkl
+trained_models/*.joblib
+
+# Generated reports
+reports/*.pdf
+
+# Logs
+*.log
+logs/
+
+# System
+.DS_Store
+Thumbs.db
