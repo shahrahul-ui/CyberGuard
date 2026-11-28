@@ -282,6 +282,12 @@ CyberGuard/
 │   │   └── model-performance.png
 │   └── social-preview.png
 │
+├── examples/
+│   ├── benign_flow.json
+│   ├── infiltration_flow.json
+│   ├── api_test_payload.json
+│   └── additional_infiltration_flow.json
+│
 ├── .env.example
 ├── .gitignore
 ├── create_tables.py
@@ -289,6 +295,9 @@ CyberGuard/
 ├── requirements-lock.txt
 └── README.md
 ```
+
+**Examples:** Contains sample network-flow JSON payloads for benign
+and infiltration prediction demonstrations and API testing.
 
 **Note:** The raw dataset, processed datasets, and trained model files are excluded from the public repository because of their size. They must be obtained or generated locally before running the complete application.
 
