@@ -223,7 +223,7 @@ The evaluation uses traffic from a single day. It does not establish generalizat
 
 ---
 
-## 📂 Project Structure
+## 📁 Project Structure
 
 ```text
 CyberGuard/
@@ -242,37 +242,45 @@ CyberGuard/
 │   └── app.js
 │
 ├── ml/
-│   ├── analyze_chronological_thresholds.py
-│   ├── analyze_data_quality.py
-│   ├── analyze_temporal_distribution.py
-│   ├── compare_models.py
-│   ├── evaluate.py
-│   ├── feature_importance.py
 │   ├── prepare_chronological_data.py
-│   ├── preprocessing.py
-│   ├── shap_analysis.py
-│   ├── train.py
 │   ├── train_chronological_models.py
-│   └── ...
+│   ├── preprocessing.py
+│   ├── evaluate.py
+│   ├── compare_models.py
+│   ├── feature_importance.py
+│   ├── shap_analysis.py
+│   └── ... other ML analysis and training scripts
+│
+├── dataset/                         # Excluded from GitHub
+│   ├── raw/
+│   │   └── Thursday-01-03-2018_TrafficForML_CICFlowMeter.csv
+│   └── processed/
+│       ├── chronological_dataset.csv
+│       └── cleaned_thursday_2018_03_01.csv
+│
+├── trained_models/                  # Excluded from GitHub
+│   ├── random_forest_chronological.joblib
+│   └── ... other trained model artifacts
 │
 ├── reports/
 │   ├── chronological_model_comparison.csv
 │   ├── random_forest_chronological_cm.png
 │   ├── random_forest_feature_importance.png
 │   ├── random_forest_shap_summary.png
-│   └── ...
+│   └── ... other evaluation reports
 │
 ├── tests/
 │   ├── test_api.py
 │   └── test_database_reliability.py
 │
 ├── docs/
-│   └── screenshots/
-│       ├── dashboard.png
-│       ├── analytics.png
-│       ├── prediction.png
-│       ├── prediction-history.png
-│       └── model-performance.png
+│   ├── screenshots/
+│   │   ├── dashboard.png
+│   │   ├── analytics.png
+│   │   ├── prediction.png
+│   │   ├── prediction-history.png
+│   │   └── model-performance.png
+│   └── social-preview.png
 │
 ├── .env.example
 ├── .gitignore
@@ -282,7 +290,7 @@ CyberGuard/
 └── README.md
 ```
 
-**Note:** The raw dataset and trained model binaries are excluded from GitHub. They must be provided locally before running model inference.
+**Note:** The raw dataset, processed datasets, and trained model files are excluded from the public repository because of their size. They must be obtained or generated locally before running the complete application.
 
 ---
 
@@ -305,9 +313,9 @@ git clone https://github.com/shahrahul-ui/CyberGuard.git
 cd CyberGuard
 ```
 
-### 2. Create a virtual environment
+### 2. Create and activate a virtual environment
 
-```bash
+```powershell
 python -m venv .venv
 ```
 
@@ -319,19 +327,33 @@ Activate it on Windows PowerShell:
 
 ### 3. Install dependencies
 
-```bash
-python -m pip install -r requirements.txt
-```
+To install the package versions captured from the development environment:
 
-For the exact package versions used in the development environment:
-
-```bash
+```powershell
 python -m pip install -r requirements-lock.txt
 ```
 
-### 4. Configure environment variables
+Alternatively, install the direct project dependencies:
 
-Create a project-root `.env` file by copying the example:
+```powershell
+python -m pip install -r requirements.txt
+```
+
+Use one installation method, not both consecutively.
+
+### 4. Configure PostgreSQL
+
+Start PostgreSQL and create a database named `cyberguard_db`.
+
+Using pgAdmin Query Tool or the PostgreSQL command line, execute:
+
+```sql
+CREATE DATABASE cyberguard_db;
+```
+
+### 5. Configure environment variables
+
+Create a `.env` file in the project root:
 
 ```powershell
 Copy-Item .env.example .env
@@ -340,7 +362,7 @@ Copy-Item .env.example .env
 Update the database connection details in `.env`:
 
 ```dotenv
-DATABASE_URL=postgresql://YOUR_USERNAME:YOUR_PASSWORD@localhost:5432/YOUR_DATABASE_NAME
+DATABASE_URL=postgresql://YOUR_USERNAME:YOUR_PASSWORD@localhost:5432/cyberguard_db
 
 MODEL_PATH=trained_models/random_forest_chronological.joblib
 MODEL_THRESHOLD=0.65
@@ -355,24 +377,65 @@ DB_MAX_OVERFLOW=10
 DB_POOL_RECYCLE=1800
 ```
 
-Create the PostgreSQL database specified in `DATABASE_URL` before starting the backend.
+Replace `YOUR_USERNAME` and `YOUR_PASSWORD` with your PostgreSQL credentials.
 
 **Security:** Never commit your actual `.env` file, database password, or other secrets to GitHub.
 
-### 5. Provide the trained model
+### 6. Obtain the dataset
 
-Place the trained model at:
+Download the required CIC-IDS-2018 processed flow CSV:
+
+`Thursday-01-03-2018_TrafficForML_CICFlowMeter.csv`
+
+Place it at the following location:
+
+```text
+dataset/
+└── raw/
+    └── Thursday-01-03-2018_TrafficForML_CICFlowMeter.csv
+```
+
+The dataset is not included in this repository and must be obtained separately.
+
+### 7. Prepare the chronological dataset
+
+From the project root, execute:
+
+```powershell
+python ml/prepare_chronological_data.py
+```
+
+This script cleans the raw CSV, processes timestamps and labels, converts numeric features, and generates:
+
+```text
+dataset/processed/
+└── chronological_dataset.csv
+```
+
+Wait for the script to finish successfully before proceeding.
+
+### 8. Train the machine learning models
+
+Run:
+
+```powershell
+python ml/train_chronological_models.py
+```
+
+This script trains the chronological Random Forest and XGBoost models and generates model artifacts and evaluation reports.
+
+The primary model used by the CyberGuard backend is:
 
 ```text
 trained_models/
 └── random_forest_chronological.joblib
 ```
 
-The model file is not included in the public repository. You must obtain the compatible trained model artifact separately.
+The backend expects the compatible fitted preprocessing pipeline and feature information in this model artifact.
 
-The backend expects the model to contain the fitted preprocessing pipeline and the 78 expected feature names.
+**Note:** Training both models may take time depending on your hardware. The generated model artifacts and reports are saved locally and are not automatically uploaded to GitHub.
 
-### 6. Initialize database tables
+### 9. Initialize database tables
 
 From the project root, run:
 
@@ -382,7 +445,7 @@ python create_tables.py
 
 Ensure PostgreSQL is running and the database connection is configured correctly.
 
-### 7. Start the FastAPI backend
+### 10. Start the FastAPI backend
 
 ```powershell
 uvicorn backend.main:app --reload
@@ -390,17 +453,13 @@ uvicorn backend.main:app --reload
 
 Backend:
 
-```text
-http://127.0.0.1:8000
-```
+`http://127.0.0.1:8000`
 
 Interactive API documentation:
 
-```text
-http://127.0.0.1:8000/docs
-```
+`http://127.0.0.1:8000/docs`
 
-### 8. Start the frontend
+### 11. Start the frontend
 
 1. Open the `frontend` folder in VS Code.
 2. Open `index.html`.
@@ -408,9 +467,7 @@ http://127.0.0.1:8000/docs
 
 Frontend:
 
-```text
-http://127.0.0.1:5500
-```
+`http://127.0.0.1:5500`
 
 Make sure the backend is running before using dashboard features that require API data.
 
