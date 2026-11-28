@@ -26,13 +26,11 @@ htmlcov/
 .vscode/
 .idea/
 
-# Dataset files - all nested folders
-dataset/**/*.csv
-dataset/**/*.zip
+# Dataset files
+dataset/
 
-# Model files and generated artifacts
-trained_models/*.pkl
-trained_models/*.joblib
+# Trained models
+trained_models/
 
 # Generated reports
 reports/*.pdf
