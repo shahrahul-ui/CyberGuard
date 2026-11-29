@@ -34,7 +34,6 @@ seaborn
 pytest
 pytest-cov
 httpx
-httpx2
 
 # Optional browser automation
 # playwright
