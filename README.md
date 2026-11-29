@@ -5,6 +5,9 @@ CyberGuard is a machine-learning-based network threat detection system designed 
 
 The project demonstrates an end-to-end machine learning workflow, from dataset analysis and model evaluation to API-based inference, database storage, security monitoring, and visualization.
 
+**Implementation note:** The current implementation uses a supervised machine-learning approach based on a Random Forest classification pipeline. Deep-learning-based detection is part of the broader project scope and potential future development, but is not currently implemented in the active prediction workflow.
+
+
 <p align="center">
   <a href="#-application-screenshots">Screenshots</a> •
   <a href="#-system-architecture">Architecture</a> •
@@ -12,6 +15,7 @@ The project demonstrates an end-to-end machine learning workflow, from dataset a
   <a href="#-installation-and-setup">Installation</a> •
   <a href="#-api-endpoints">API</a>
 </p>
+
 
 ---
 
@@ -534,39 +538,43 @@ The response values are illustrative, not a measured prediction.
 
 CyberGuard includes automated API and database reliability tests.
 
-Run the complete test suite:
+### Run the complete test suite
 
 ```powershell
 python -m pytest -v
 ```
 
-The development test run completed with:
+**Latest verification results:**
 
-```text
-32 passed
-0 warnings
-```
+| Environment | Tests | Warnings |
+|---|---:|---:|
+| Original development environment | 32 passed | 1 |
+| Fresh isolated environment | 32 passed | 0 |
 
-Dependency consistency check:
+### Check dependency consistency
 
 ```powershell
 python -m pip check
 ```
 
-Dependency vulnerability audit:
+Expected result:
+
+```text
+No broken requirements found.
+```
+
+### Optional dependency vulnerability audit
+
+Install and run `pip-audit`:
 
 ```powershell
 python -m pip install pip-audit
-python -m pip_audit
+pip-audit
 ```
 
-The development environment's audit reported:
+Review the reported vulnerabilities and affected package versions before deployment.
 
-```text
-No known vulnerabilities found
-```
-
-These are development-environment results, not a guarantee that every deployment is secure.
+**Note:** Passing automated tests and dependency checks does not guarantee that the application is free from security vulnerabilities.
 
 ---
 
